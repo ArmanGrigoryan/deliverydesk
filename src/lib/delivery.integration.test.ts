@@ -76,11 +76,11 @@ describe("assigning drivers", () => {
     const b = await driver(1);
     const d1 = await delivery();
     const d2 = await delivery();
-    await assign(d1.id, a, "test", T);
+    await assign(d1.id, a, "test", at(1));
     expect((await row(d1.id)).status).toBe("ASSIGNED");
     await expect(assign(d2.id, a, "test", T)).rejects.toMatchObject({ code: "DRIVER_FULL" });
     await expect(assign(d1.id, a, "test", T)).rejects.toMatchObject({ code: "SAME_DRIVER" });
-    await assign(d1.id, b, "test", T); // re-assigned: driver a is free again
+    await assign(d1.id, b, "test", at(2)); // re-assigned: driver a is free again
     await assign(d2.id, a, "test", T);
     expect((await row(d1.id)).driverId).toBe(b);
     expect((await db.deliveryEvent.findMany({ where: { deliveryId: d1.id }, orderBy: { createdAt: "asc" } })).map((e) => e.note)).toEqual([null, expect.stringContaining("Assigned to"), expect.stringContaining("Re-assigned to")]);

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getDictionary, hasLocale } from "../dictionaries";
 import { requireUser } from "@/lib/session";
 import { signOut } from "@/auth";
@@ -12,13 +12,15 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const user = await requireUser(lang);
+  if (user.role === "DRIVER") redirect(`/${lang}/driver`); // drivers have their own mobile view
   const d = await getDictionary(lang);
   const n = d.admin.nav;
   const items = [
-    ["/kitchen", n.kitchen],
     ["", n.dashboard],
-    ["/orders", n.orders],
-    ...(user.role === "OWNER" ? [["/menu", n.menu], ["/activity", n.activity]] : []),
+    ["/deliveries", n.deliveries],
+    ["/map", n.map],
+    ["/drivers", n.drivers],
+    ...(user.role === "OWNER" ? [["/zones", n.zones], ["/activity", n.activity]] : []),
   ];
   async function out() {
     "use server";

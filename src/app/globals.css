@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
-/* KitchenLive identity: espresso brown and tomato red. */
+/* DeliveryDesk identity: night blue and signal orange. */
 :root {
-  --bg: #faf6f2;
+  --bg: #f4f6fa;
   --surface: #ffffff;
-  --ink: #2b1d17;
-  --muted: #6b5a50;
-  --line: #eadfd6;
-  --brass: #b83a1e;
+  --ink: #1c2433;
+  --muted: #55607a;
+  --line: #dbe1ec;
+  --brass: #c2410c;
   --brass-ink: #ffffff;
-  --charcoal: #2b1d17;
+  --charcoal: #1c2433;
   --danger: #a3261c;
   --ok: #2f6b3a;
 }
@@ -57,3 +57,9 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 .err { color: var(--danger); font-size: .9rem; margin-top: .25rem; }
 
 @media print { .no-print { display: none !important; } }
+
+/* Map markers (Leaflet divIcon): P pickup, D delivery address, V vehicle. */
+.dd-marker { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9999px; border: 2px solid #fff; color: #fff; font-weight: 700; font-size: 13px; box-shadow: 0 1px 4px rgba(0, 0, 0, .45); }
+.dd-P { background: #1c2433; }
+.dd-D { background: #c2410c; }
+.dd-V { background: #0f766e; }
